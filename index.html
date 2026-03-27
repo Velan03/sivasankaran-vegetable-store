@@ -1,638 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>FreshHarvest Market | Live Vegetable Rates</title>
-    <!-- Font Awesome 6 (Free Icons) -->
+    <title>VegMart Pro | Admin & User Portal with Vegetable Images</title>
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- SheetJS (XLSX) core library for Excel export/import -->
+    <!-- SheetJS for Excel -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(145deg, #eaf7e6 0%, #c8e6c9 100%);
-            min-height: 100vh;
-            padding: 30px 24px 50px;
-        }
-
-        /* main container */
-        .market-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(2px);
-            border-radius: 48px;
-            box-shadow: 0 25px 45px rgba(0, 32, 0, 0.2);
-            overflow: hidden;
-            padding: 28px 30px 40px;
-            transition: all 0.2s;
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #1e3a2f;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            border-bottom: 3px dashed #7cb342;
-            padding-bottom: 18px;
-            margin-bottom: 28px;
-        }
-
-        h1 i {
-            background: #2e7d32;
-            color: white;
-            padding: 12px;
-            border-radius: 60%;
-            font-size: 1.4rem;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .title-text {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* controls panel */
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 32px;
-            justify-content: space-between;
-            align-items: center;
-            background: #f1f8e9;
-            padding: 16px 20px;
-            border-radius: 60px;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            border: none;
-            padding: 10px 24px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            border-radius: 40px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: 0.2s;
-            background: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .btn-primary {
-            background: #2e7d32;
-            color: white;
-        }
-        .btn-primary:hover {
-            background: #1b5e20;
-            transform: scale(0.97);
-        }
-        .btn-outline {
-            border: 1px solid #558b2f;
-            background: white;
-            color: #2e5c1e;
-        }
-        .btn-outline:hover {
-            background: #e8f0e0;
-        }
-        .btn-excel {
-            background: #1f7b4d;
-            color: white;
-        }
-        .btn-excel:hover {
-            background: #0e5a36;
-        }
-        .btn-import {
-            background: #ffa000;
-            color: white;
-        }
-        .btn-import:hover {
-            background: #ff8f00;
-        }
-
-        .file-label {
-            background: #3f51b5;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 40px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
-        }
-        .file-label:hover {
-            background: #283593;
-        }
-        input[type="file"] {
-            display: none;
-        }
-
-        /* table wrapper */
-        .table-wrapper {
-            overflow-x: auto;
-            border-radius: 28px;
-            background: white;
-            box-shadow: 0 10px 25px rgba(0, 20, 0, 0.1);
-            margin-top: 10px;
-        }
-
-        .veg-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.95rem;
-            min-width: 550px;
-        }
-
-        .veg-table th {
-            background: #2c5e2e;
-            color: white;
-            padding: 16px 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-align: left;
-        }
-
-        .veg-table td {
-            padding: 14px 12px;
-            border-bottom: 1px solid #dde8d0;
-            color: #1e2f1c;
-        }
-
-        .veg-table tr:hover {
-            background: #f9fff3;
-        }
-
-        .rate-cell {
-            font-weight: 700;
-            color: #1e4a2f;
-            background: #fef7e0;
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 40px;
-        }
-
-        .edit-rate {
-            background: #fff3e0;
-            border: 1px solid #ffb74d;
-            padding: 6px 12px;
-            border-radius: 32px;
-            width: 100px;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .update-btn {
-            background: none;
-            border: none;
-            color: #2e7d32;
-            font-size: 1.2rem;
-            cursor: pointer;
-            margin-left: 8px;
-            transition: 0.1s;
-        }
-        .update-btn:hover {
-            color: #0b5e1a;
-            transform: scale(1.1);
-        }
-
-        .delete-row {
-            background: #ffebee;
-            border: none;
-            color: #c62828;
-            padding: 6px 12px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-        .delete-row:hover {
-            background: #ffcdd2;
-        }
-
-        .add-form {
-            margin-top: 28px;
-            background: #eef5e8;
-            border-radius: 48px;
-            padding: 18px 24px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            align-items: flex-end;
-        }
-        .add-form input, .add-form button {
-            padding: 12px 18px;
-            border-radius: 40px;
-            border: none;
-            font-size: 0.9rem;
-        }
-        .add-form input {
-            flex: 1 1 180px;
-            background: white;
-            border: 1px solid #c5e1a5;
-            outline: none;
-        }
-        .add-form button {
-            background: #388e3c;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .small-note {
-            font-size: 0.75rem;
-            color: #4b6e3b;
-            margin-top: 20px;
-            text-align: center;
-        }
-        .status-msg {
-            background: #263238;
-            color: #cfd8dc;
-            padding: 8px 18px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            display: inline-block;
-        }
-        footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 0.75rem;
-            color: #3b5e2b;
-        }
-        i {
-            pointer-events: none;
-        }
-        @media (max-width: 640px) {
-            .market-container {
-                padding: 16px;
-            }
-            .btn, .file-label {
-                padding: 6px 16px;
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class="market-container">
-    <h1>
-        <div class="title-text">
-            <i class="fas fa-seedling"></i> 
-            <span>🌿 FreshHarvest Market · Live Vegetable Rates</span>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="auth-overlay">
+        <div class="auth-card">
+            <h2><i class="fas fa-leaf"></i> VegMart Access</h2>
+            <div id="authForm">
+                <input type="text" id="loginUsername" class="auth-input" placeholder="Username" autocomplete="off">
+                <input type="password" id="loginPassword" class="auth-input" placeholder="Password">
+                <button id="loginBtn" class="auth-btn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                <div class="toggle-auth" id="showSignup">Don't have an account? <strong>Sign Up</strong></div>
+            </div>
+            <div id="signupForm" style="display:none;">
+                <input type="text" id="signupUsername" class="auth-input" placeholder="Choose Username">
+                <input type="password" id="signupPassword" class="auth-input" placeholder="Password">
+                <select id="signupRole" class="auth-input">
+                    <option value="user">Normal User (View only)</option>
+                    <option value="admin">Admin (Full Control)</option>
+                </select>
+                <button id="signupBtn" class="auth-btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+                <div class="toggle-auth" id="showLogin">← Back to Sign In</div>
+            </div>
+            <div id="authError" class="error-msg"></div>
         </div>
-        <span class="status-msg" id="liveStatus"><i class="fas fa-chart-line"></i> Current rates</span>
-    </h1>
+    </div>
 
-    <div class="action-bar">
-        <div class="btn-group">
-            <button class="btn btn-excel" id="exportExcelBtn"><i class="fas fa-file-excel"></i> Export to Excel</button>
-            <label for="excelImportFile" class="file-label"><i class="fas fa-upload"></i> Import Excel (.xlsx, .xls)</label>
-            <input type="file" id="excelImportFile" accept=".xlsx, .xls, .csv">
-            <button class="btn btn-outline" id="resetDefaultBtn"><i class="fas fa-undo-alt"></i> Reset Sample Data</button>
+    <!-- Main App Container -->
+    <div id="appContainer" class="app-container">
+        <div class="header">
+            <div class="logo-area">
+                <h1><i class="fas fa-carrot"></i> VegMart Pro</h1>
+                <p>Fresh market rates & vegetable catalog</p>
+            </div>
+            <div class="user-info">
+                <span id="currentUserRole"><i class="fas fa-user-shield"></i> <span id="userNameDisplay"></span> (<span
+                        id="roleDisplay"></span>)</span>
+                <button id="logoutMainBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
         </div>
-        <div><i class="fas fa-info-circle"></i> Update rates inline & export/import market data</div>
+
+        <div class="action-bar">
+            <div class="btn-group">
+                <button id="exportExcelBtn" class="btn btn-excel"><i class="fas fa-file-excel"></i> Export
+                    Excel</button>
+                <label id="importLabel" for="excelImportFile" class="btn btn-outline" style="cursor:pointer;"><i
+                        class="fas fa-upload"></i> Import Excel (with images)</label>
+                <input type="file" id="excelImportFile" accept=".xlsx, .xls" style="display:none;">
+                <button id="resetDataBtn" class="btn btn-outline"><i class="fas fa-undo"></i> Reset Default</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search vegetable...">
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="veg-table" id="vegTable">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Vegetable</th>
+                        <th>Rate (₹/kg)</th>
+                        <th>Unit</th>
+                        <th id="adminActionHeader">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Add new vegetable (Admin only) -->
+        <div id="adminAddSection" class="add-form" style="display: none;">
+            <input type="text" id="newVegName" placeholder="Vegetable name">
+            <input type="number" id="newVegRate" placeholder="Rate (₹)" step="0.5">
+            <input type="text" id="newVegUnit" placeholder="Unit (kg/piece)" value="kg">
+            <input type="file" id="newVegImage" accept="image/*">
+            <button id="addVegBtn"><i class="fas fa-plus-circle"></i> Add Vegetable</button>
+        </div>
+        <div class="status-msg" id="liveStatusMsg"><i class="fas fa-chart-line"></i> Ready</div>
     </div>
 
-    <div class="table-wrapper">
-        <table class="veg-table" id="vegTable">
-            <thead>
-                <tr><th>Vegetable</th><th>Current Market Rate (₹ per kg)</th><th>Unit</th><th style="width:110px">Actions</th></tr>
-            </thead>
-            <tbody id="tableBody">
-                <!-- dynamic rows from JS -->
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Add new vegetable row -->
-    <div class="add-form">
-        <input type="text" id="newVegName" placeholder="Vegetable name (e.g., Beetroot)" autocomplete="off">
-        <input type="number" id="newVegRate" placeholder="Rate (₹ per kg)" step="0.50" value="40">
-        <button id="addNewRowBtn"><i class="fas fa-plus-circle"></i> Add Vegetable</button>
-    </div>
-    <div class="small-note">
-        <i class="fas fa-exchange-alt"></i> ✔ Click on rate value to edit inline — press Enter or click update icon. ✔ Use Excel Import to update bulk rates. 
-        Export maintains current market rates.
-    </div>
-    <footer>⚡ Live editable vegetable market data | All changes exportable to Excel</footer>
-</div>
-
-<script>
-    // ---------- DEFAULT MARKET DATA (vegetable, ratePerKg, unit) ----------
-    let marketData = [
-        { id: "veg1", name: "Tomato", rate: 48.00, unit: "kg" },
-        { id: "veg2", name: "Onion", rate: 35.50, unit: "kg" },
-        { id: "veg3", name: "Potato", rate: 28.00, unit: "kg" },
-        { id: "veg4", name: "Carrot", rate: 52.00, unit: "kg" },
-        { id: "veg5", name: "Cabbage", rate: 22.00, unit: "kg" },
-        { id: "veg6", name: "Spinach", rate: 18.50, unit: "bundle" },
-        { id: "veg7", name: "Capsicum", rate: 65.00, unit: "kg" },
-        { id: "veg8", name: "Cauliflower", rate: 42.00, unit: "kg" }
-    ];
-
-    // Helper: generate short unique id
-    function genId() { return Date.now() + '-' + Math.random().toString(36).substring(2, 6); }
-
-    // RENDER entire table based on marketData array
-    function renderTable() {
-        const tbody = document.getElementById('tableBody');
-        if (!tbody) return;
-        tbody.innerHTML = '';
-        marketData.forEach((item, idx) => {
-            const row = tbody.insertRow();
-            // Vegetable name cell (non-editable directly but we can edit via add/delete)
-            const nameCell = row.insertCell(0);
-            nameCell.innerHTML = `<strong><i class="fas fa-carrot" style="color:#f9a825;"></i> ${escapeHtml(item.name)}</strong>`;
-            
-            // Rate cell with inline editing feature
-            const rateCell = row.insertCell(1);
-            // we create a wrapper to display rate + inline editor trigger
-            const rateDisplaySpan = document.createElement('span');
-            rateDisplaySpan.className = 'rate-cell';
-            rateDisplaySpan.style.cursor = 'pointer';
-            rateDisplaySpan.setAttribute('data-id', item.id);
-            rateDisplaySpan.setAttribute('data-field', 'rate');
-            rateDisplaySpan.innerHTML = `₹ ${item.rate.toFixed(2)} <i class="fas fa-pen" style="font-size:0.7rem; margin-left:6px;"></i>`;
-            
-            // input for inline editing (hidden initially)
-            const editInput = document.createElement('input');
-            editInput.type = 'number';
-            editInput.step = '0.5';
-            editInput.value = item.rate;
-            editInput.className = 'edit-rate';
-            editInput.style.display = 'none';
-            const updateIcon = document.createElement('i');
-            updateIcon.className = 'fas fa-check-circle update-btn';
-            updateIcon.style.display = 'none';
-            updateIcon.style.cursor = 'pointer';
-            
-            const rateContainer = document.createElement('div');
-            rateContainer.style.display = 'flex';
-            rateContainer.style.alignItems = 'center';
-            rateContainer.style.gap = '8px';
-            rateContainer.appendChild(rateDisplaySpan);
-            rateContainer.appendChild(editInput);
-            rateContainer.appendChild(updateIcon);
-            rateCell.appendChild(rateContainer);
-            
-            // Toggle edit mode when clicking on rateDisplaySpan
-            rateDisplaySpan.addEventListener('click', (e) => {
-                e.stopPropagation();
-                // hide span, show input + update icon
-                rateDisplaySpan.style.display = 'none';
-                editInput.style.display = 'inline-block';
-                updateIcon.style.display = 'inline-block';
-                editInput.focus();
-                editInput.select();
-            });
-            
-            // update function
-            const performUpdate = () => {
-                let newRate = parseFloat(editInput.value);
-                if (isNaN(newRate)) newRate = item.rate;
-                if (newRate < 0) newRate = 0;
-                item.rate = newRate;
-                // re-render to refresh all cells (clean approach, ensures consistency)
-                // but we want to keep row state simple: re-render whole table
-                renderTable(); 
-                showTemporaryStatus(`✅ ${item.name} rate updated to ₹${newRate.toFixed(2)}`);
-            };
-            
-            updateIcon.addEventListener('click', performUpdate);
-            editInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    performUpdate();
-                }
-            });
-            // optional blur but can be ok, but we keep explicit update to avoid accidental
-            // Unit cell
-            const unitCell = row.insertCell(2);
-            unitCell.innerHTML = `<span style="background:#e0f2e0; padding:4px 12px; border-radius:30px;">${item.unit}</span>`;
-            
-            // Actions cell: delete button
-            const actionCell = row.insertCell(3);
-            const deleteBtn = document.createElement('button');
-            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i> Delete';
-            deleteBtn.className = 'delete-row';
-            deleteBtn.addEventListener('click', () => {
-                if (confirm(`Remove "${item.name}" from market rates?`)) {
-                    marketData = marketData.filter(v => v.id !== item.id);
-                    renderTable();
-                    showTemporaryStatus(`🗑️ Removed ${item.name}`);
-                }
-            });
-            actionCell.appendChild(deleteBtn);
-        });
-        updateStatusMessage();
-    }
-    
-    // helper escapeHtml
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
-            return c;
-        });
-    }
-    
-    function updateStatusMessage() {
-        const count = marketData.length;
-        const avgRate = marketData.length ? (marketData.reduce((sum, v) => sum + v.rate, 0) / marketData.length).toFixed(1) : 0;
-        const statusSpan = document.getElementById('liveStatus');
-        if (statusSpan) {
-            statusSpan.innerHTML = `<i class="fas fa-chart-line"></i> ${count} items · Avg ₹${avgRate}/kg`;
-        }
-    }
-    
-    function showTemporaryStatus(msg) {
-        const original = document.getElementById('liveStatus').innerHTML;
-        const statusDiv = document.getElementById('liveStatus');
-        statusDiv.innerHTML = `<i class="fas fa-bell"></i> ${msg}`;
-        setTimeout(() => {
-            if (statusDiv) updateStatusMessage();
-        }, 1800);
-    }
-    
-    // EXPORT to Excel (XLSX)
-    function exportToExcel() {
-        // Prepare worksheet data: headers + rows
-        const sheetData = [["Vegetable Name", "Current Market Rate (₹ per kg)", "Unit"]];
-        marketData.forEach(item => {
-            sheetData.push([item.name, item.rate, item.unit]);
-        });
-        const ws = XLSX.utils.aoa_to_sheet(sheetData);
-        // adjust column widths
-        ws['!cols'] = [{wch:22},{wch:26},{wch:12}];
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Vegetable_Market_Rates");
-        XLSX.writeFile(wb, `vegetable_market_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.xlsx`);
-        showTemporaryStatus("📁 Export complete! Excel file saved.");
-    }
-    
-    // IMPORT from Excel file (supports .xlsx, .xls)
-    function importExcel(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, { type: 'array' });
-            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: "" });
-            if (!rows || rows.length < 2) {
-                alert("Excel file seems empty. Please ensure headers: Vegetable Name, Rate, Unit");
-                return;
-            }
-            // Expect headers: first row should contain Vegetable Name, Rate, Unit (case insensitive)
-            const headerRow = rows[0];
-            let nameIdx = -1, rateIdx = -1, unitIdx = -1;
-            for (let i = 0; i < headerRow.length; i++) {
-                const cell = String(headerRow[i]).toLowerCase();
-                if (cell.includes("vegetable") || cell.includes("name")) nameIdx = i;
-                if (cell.includes("rate") || (cell.includes("market") && cell.includes("rate"))) rateIdx = i;
-                if (cell.includes("unit")) unitIdx = i;
-            }
-            // fallback mapping if not found: assume order: name, rate, unit
-            if (nameIdx === -1 && headerRow.length >= 1) nameIdx = 0;
-            if (rateIdx === -1 && headerRow.length >= 2) rateIdx = 1;
-            if (unitIdx === -1 && headerRow.length >= 3) unitIdx = 2;
-            
-            const newItems = [];
-            for (let i = 1; i < rows.length; i++) {
-                const row = rows[i];
-                if (!row || row.length === 0) continue;
-                let vegName = row[nameIdx] ? String(row[nameIdx]).trim() : "";
-                let rawRate = row[rateIdx];
-                let unitVal = (row[unitIdx] && String(row[unitIdx]).trim()) ? String(row[unitIdx]).trim() : "kg";
-                if (!vegName) continue;
-                let numericRate = parseFloat(rawRate);
-                if (isNaN(numericRate)) numericRate = 0;
-                if (numericRate < 0) numericRate = 0;
-                // avoid duplicates: if name already exists we can replace or merge? we choose to replace existing entry based on name (case-insensitive)
-                // to maintain clean import we will merge: update if name exists, else push new
-                // For simplicity: we build a map and replace all data with imported (overwrite mode but keep id structure) -> safer: replace marketData with imported list.
-                newItems.push({
-                    id: genId(),
-                    name: vegName,
-                    rate: numericRate,
-                    unit: unitVal.substring(0,12)
-                });
-            }
-            if (newItems.length === 0) {
-                alert("No valid vegetable records found in Excel. Please check columns: Name, Rate, Unit");
-                return;
-            }
-            // replace marketData with imported items
-            marketData = newItems;
-            renderTable();
-            showTemporaryStatus(`📂 Imported ${marketData.length} vegetables from Excel!`);
-        };
-        reader.onerror = () => { alert("Error reading file"); };
-        reader.readAsArrayBuffer(file);
-    }
-    
-    // reset default data
-    function resetDefaultData() {
-        marketData = [
-            { id: "veg1", name: "Tomato", rate: 48.00, unit: "kg" },
-            { id: "veg2", name: "Onion", rate: 35.50, unit: "kg" },
-            { id: "veg3", name: "Potato", rate: 28.00, unit: "kg" },
-            { id: "veg4", name: "Carrot", rate: 52.00, unit: "kg" },
-            { id: "veg5", name: "Cabbage", rate: 22.00, unit: "kg" },
-            { id: "veg6", name: "Spinach", rate: 18.50, unit: "bundle" },
-            { id: "veg7", name: "Capsicum", rate: 65.00, unit: "kg" },
-            { id: "veg8", name: "Cauliflower", rate: 42.00, unit: "kg" }
-        ];
-        renderTable();
-        showTemporaryStatus("🔄 Reset to default sample market rates");
-    }
-    
-    // add new vegetable row
-    function addVegetable() {
-        const nameInput = document.getElementById('newVegName');
-        const rateInput = document.getElementById('newVegRate');
-        let vegName = nameInput.value.trim();
-        let vegRate = parseFloat(rateInput.value);
-        if (!vegName) {
-            alert("Please enter vegetable name");
-            return;
-        }
-        if (isNaN(vegRate)) vegRate = 0;
-        if (vegRate < 0) vegRate = 0;
-        // check duplicate (case-insensitive)
-        const exists = marketData.some(v => v.name.toLowerCase() === vegName.toLowerCase());
-        if (exists) {
-            alert(`"${vegName}" already exists in market list. Use inline edit or import to update rate.`);
-            return;
-        }
-        const newItem = {
-            id: genId(),
-            name: vegName,
-            rate: vegRate,
-            unit: "kg"   // default unit
-        };
-        marketData.push(newItem);
-        renderTable();
-        nameInput.value = '';
-        rateInput.value = '40';
-        showTemporaryStatus(`➕ Added ${vegName} @ ₹${vegRate.toFixed(2)}/kg`);
-    }
-    
-    // Event listeners & initialization
-    document.addEventListener('DOMContentLoaded', () => {
-        renderTable();
-        
-        const exportBtn = document.getElementById('exportExcelBtn');
-        if (exportBtn) exportBtn.addEventListener('click', exportToExcel);
-        
-        const fileInput = document.getElementById('excelImportFile');
-        if (fileInput) {
-            fileInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files.length > 0) {
-                    importExcel(e.target.files[0]);
-                    fileInput.value = ''; // allow re-upload same file
-                }
-            });
-        }
-        
-        const resetBtn = document.getElementById('resetDefaultBtn');
-        if (resetBtn) resetBtn.addEventListener('click', resetDefaultData);
-        
-        const addBtn = document.getElementById('addNewRowBtn');
-        if (addBtn) addBtn.addEventListener('click', addVegetable);
-        
-        // optional: pressing enter in add fields
-        const nameField = document.getElementById('newVegName');
-        const rateField = document.getElementById('newVegRate');
-        const addHandler = () => addVegetable();
-        if (nameField) nameField.addEventListener('keypress', (e) => { if (e.key === 'Enter') addHandler(); });
-        if (rateField) rateField.addEventListener('keypress', (e) => { if (e.key === 'Enter') addHandler(); });
-    });
-</script>
+    <script src="./script.js"></script>
 </body>
+
 </html>
