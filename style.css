@@ -1,0 +1,300 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1b4d1f 0%, #2e7d32 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Auth Modal Overlay */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://img.freepik.com/free-vector/seamless-background-vegetables-radishes-peppers-cabbage-carrots-broccoli-peas-vector-illustration_1284-42027.jpg?t=st=1774602119~exp=1774605719~hmac=f87b73fec84b6ed94509db233e135aceed93f4542c5f71f887415e8027b90fc1&w=1480') no-repeat center;
+            background-size: cover;
+            background-position: center
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 40px;
+            width: 380px;
+            padding: 32px 28px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .auth-card h2 {
+            color: #1e3a2f;
+            margin-bottom: 24px;
+            font-size: 1.8rem;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .auth-input:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        .toggle-auth {
+            margin-top: 20px;
+            color: #558b2f;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        /* Main App (hidden until auth) */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 48px;
+            padding: 24px 28px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 3px solid #c8e6c9;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            color: #1b4d1f;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #e8f5e9;
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .logout-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Controls */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+            background: #f1f8e9;
+            padding: 15px 20px;
+            border-radius: 60px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-outline {
+            background: white;
+            border: 1px solid #558b2f;
+            color: #2e5c1e;
+        }
+        .btn-excel {
+            background: #1f7b4d;
+            color: white;
+        }
+        .search-box {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+        .search-box input {
+            border: none;
+            padding: 8px;
+            width: 180px;
+            outline: none;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 28px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .veg-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .veg-table th, .veg-table td {
+            padding: 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+        }
+
+        .veg-table th {
+            background: #2c5e2e;
+            color: white;
+        }
+
+        .veg-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f5f5f5;
+        }
+
+        .rate-badge {
+            background: #fef7e0;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .edit-input {
+            width: 90px;
+            padding: 6px;
+            border-radius: 20px;
+            border: 1px solid #ffb74d;
+        }
+
+        .img-preview-small {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .file-input-img {
+            font-size: 0.7rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .add-form {
+            margin-top: 24px;
+            background: #eef5e8;
+            border-radius: 40px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .add-form input, .add-form button {
+            padding: 10px 16px;
+            border-radius: 40px;
+            border: none;
+        }
+
+        .status-msg {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            background: #263238;
+            color: white;
+            border-radius: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 16px; }
+            .veg-table th, .veg-table td { font-size: 0.8rem; }
+        }
+   
